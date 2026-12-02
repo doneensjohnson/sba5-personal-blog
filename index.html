@@ -9,7 +9,28 @@
     <title>Personal Blog SBA</title>
   </head>
 
-    <body class="min-vh-100" style="background-image: url('./images/lines-bg.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <body class="min-vh-100" style="background-image: url('./images/lines-bg.jpg'); background-size: cover; background-position: center; background-repeat: repeat;">
    
+        <h1>My Personal Blog</h1>
+
+        <form id="postForm">
+            <label for="postTitle"> </label>
+            <input type="text" id="postTitle" placeholder="Enter a title for your post">
+
+            <br>
+
+            <label for="postContent"> </label>
+            <textarea id="postContent" placeholder="Write your blog post here"> </textarea>
+
+            <br>
+
+            <button type="submit">Publish Post</button>
+
+        </form>
+
+        <section id="postList">
+            <h2>Blog Posts</h2>
+            </section>
+            
   </body>
 </html>
