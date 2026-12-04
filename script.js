@@ -7,28 +7,28 @@ const postContainer = document.getElementById("postContainer");
 let editingIndex = null;
 
 let posts = JSON.parse(localStorage.getItem("posts")) || [];
-function addPost(){
-    const post = {
-        title: postTitle.value,
-        content: postContent.value
-    };
+function addPost() {
+  const post = {
+    title: postTitle.value,
+    content: postContent.value,
+  };
 
-    if (editingIndex ===null) {
-        posts.push (post);
-        } else {
-            posts[editingIndex] = post;
-            editingIndex = null;
-        }
-        localStorage.setItem("posts", JSON.stringify(posts));
+  if (editingIndex === null) {
+    posts.push(post);
+  } else {
+    posts[editingIndex] = post;
+    editingIndex = null;
+  }
+  localStorage.setItem("posts", JSON.stringify(posts));
 
-        postForm.reset();
-        displayPosts();
-    }
-    function displayPosts(){
-        postContainer.innerHTML = "";
-        posts.forEach(function(post,index){
-            const newPost = document.createElement ("div");
-            newPost.className = "mb-3 p-2";
+  postForm.reset();
+  displayPosts();
+}
+function displayPosts() {
+  postContainer.innerHTML = "";
+  posts.forEach(function (post, index) {
+    const newPost = document.createElement("div");
+    newPost.className = "mb-3 p-2";
     //         newPost.innerHTML = `
     //         `
     //     })
@@ -40,7 +40,7 @@ function addPost(){
     //     // newPost.textContent = `${post.title} - ${post.content}`;
     //     newPost.className = "mb-3 p-2";
 
-        newPost.innerHTML = `
+    newPost.innerHTML = `
         <strong> ${post.title}</strong>
         <p> ${post.content}</p>
 
@@ -49,34 +49,34 @@ function addPost(){
         <hr>
         `;
 
-        const deleteButton = newPost.querySelector(".deleteButton");
+    const deleteButton = newPost.querySelector(".deleteButton");
 
-        deleteButton.addEventListener("click", function() {
-            posts.splice(index, 1);
-            localStorage.setItem("posts", JSON.stringify(posts));
-            displayPosts();
-        });
-
-        const editButton = newPost.querySelector(".editButton");
-
-        editButton.addEventListener("click", function(){
-            postTitle.value = post.title;
-            postContent.value = post.content;
-            editingIndex = index;
-        });
-        //     posts.splice(index, 1);
-        //     localStorage.setItem("posts", JSON.stringify(posts));
-        //     displayPosts();
-        // });
-        postContainer.appendChild(newPost);
+    deleteButton.addEventListener("click", function () {
+      posts.splice(index, 1);
+      localStorage.setItem("posts", JSON.stringify(posts));
+      displayPosts();
     });
 
-    // console.log(post);
+    const editButton = newPost.querySelector(".editButton");
+
+    editButton.addEventListener("click", function () {
+      postTitle.value = post.title;
+      postContent.value = post.content;
+      editingIndex = index;
+    });
+    //     posts.splice(index, 1);
+    //     localStorage.setItem("posts", JSON.stringify(posts));
+    //     displayPosts();
+    // });
+    postContainer.prepend(newPost);
+  });
+
+  // console.log(post);
 }
 
-postForm.addEventListener("submit", function(event){
-    event.preventDefault();
-    addPost();
+postForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  addPost();
 });
 displayPosts();
 
